@@ -1,0 +1,75 @@
+# ==============================
+# BATALHA NAVAL - FUNDAMENTOS DA TÉCNICA
+# Curso: Jogos Digitais
+# ==============================
+
+import random
+
+# Técnica 1: Uso de Constantes
+TAMANHO = 5
+TENTATIVAS = 5
+
+
+# Técnica 2: Estrutura de Dados (Matriz 2D)
+def criar_tabuleiro():
+    return [["~" for _ in range(TAMANHO)] for _ in range(TAMANHO)]
+
+
+# Técnica 3: Modularização (organização em funções)
+def mostrar_tabuleiro(tabuleiro):
+    print("\nTabuleiro:")
+    for linha in tabuleiro:
+        print(" ".join(linha))
+    print()
+
+
+# Técnica 4: Geração Aleatória
+def posicionar_navio():
+    linha = random.randint(0, TAMANHO - 1)
+    coluna = random.randint(0, TAMANHO - 1)
+    return linha, coluna
+
+
+# Técnica 5: Validação de Dados
+def validar_coordenada(valor):
+    return 0 <= valor < TAMANHO
+
+
+# Técnica 6: Estrutura de Controle (laço + condição)
+def jogar():
+    tabuleiro = criar_tabuleiro()
+    navio_linha, navio_coluna = posicionar_navio()
+
+    print("=== BATALHA NAVAL ===")
+
+    for tentativa in range(TENTATIVAS):
+        mostrar_tabuleiro(tabuleiro)
+        print(f"Tentativa {tentativa + 1} de {TENTATIVAS}")
+
+        try:
+            linha = int(input("Digite a linha (0 a 4): "))
+            coluna = int(input("Digite a coluna (0 a 4): "))
+
+            if not validar_coordenada(linha) or not validar_coordenada(coluna):
+                print("Coordenada inválida!\n")
+                continue
+
+            # Técnica 7: Comparação lógica
+            if linha == navio_linha and coluna == navio_coluna:
+                print("💥 Você acertou o navio!")
+                return
+            else:
+                print("Água!\n")
+                tabuleiro[linha][coluna] = "X"
+
+        # Técnica 8: Tratamento de Erro
+        except ValueError:
+            print("Digite apenas números!\n")
+
+    print("Fim de jogo!")
+    print("O navio estava em:", navio_linha, navio_coluna)
+
+
+# Técnica 9: Controle de execução principal
+if __name__ == "__main__":
+    jogar()
